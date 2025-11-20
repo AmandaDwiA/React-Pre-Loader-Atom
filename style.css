@@ -1,0 +1,103 @@
+/* Styling dasar untuk reset dan penempatan di tengah halaman */
+body {
+    /* Set latar belakang gelap seperti di video */
+    background-color: #1a1a2e; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+
+/* --- Loader Atom Styling --- */
+
+.atom-loader {
+    position: relative;
+    width: 200px; /* Ukuran keseluruhan loader */
+    height: 200px;
+}
+
+/* Warna neon biru untuk seluruh atom */
+:root {
+    --neon-blue: #00ffff;
+}
+
+/* Inti atom (titik tengah) */
+.atom-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--neon-blue);
+    /* Efek glow */
+    box-shadow: 0 0 5px var(--neon-blue), 0 0 10px var(--neon-blue); 
+}
+
+/* Styling dasar untuk cincin orbit */
+.atom-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100%; /* Cincin akan selebar kontainer atom-loader */
+    height: 100%;
+    border-radius: 50%;
+    border-style: solid;
+    /* Ketebalan, warna, dan efek glow cincin */
+    border-width: 2px;
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 5px var(--neon-blue);
+    
+    /* Animasi putar */
+    animation: rotate 2s linear infinite; 
+    
+}
+
+@keyframes spin {
+    to {
+        transform: rotateZ(360deg);
+    }
+}
+
+/* Overwrite keyframes untuk cincin yang sudah dirotasi (agar tetap berputar pada orientasinya) */
+.ring-1 {
+    animation: rotate-y 3s linear infinite;
+}
+.ring-2 {
+    animation: rotate-x 5s linear infinite reverse; 
+}
+.ring-3 {
+    animation: rotate-z 7s linear infinite;
+}
+
+/* Keyframes spesifik untuk menjaga orientasi 3D tetap dan hanya memutar di sumbu utama */
+@keyframes rotate-y {
+    0% {
+        transform: translate(-50%, -50%) rotateY(360deg) rotateZ(0deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotateY(0deg) rotateZ(360deg);
+    }
+}
+
+@keyframes rotate-x {
+    0% {
+        transform: translate(-50%, -50%) rotateX(360deg) rotateZ(60deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotateX(0deg) rotateZ(360deg);
+    }
+}
+
+@keyframes rotate-z {
+    0% {
+        transform: translate(-50%, -50%) rotateZ(360deg) rotateX(180deg);
+    }
+    100% {
+        transform: translate(-50%, -50%) rotateZ(0deg) rotateX(360deg);
+    }
+}
